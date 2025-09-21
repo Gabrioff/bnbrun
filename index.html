@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNBRUN - The Race To The Moon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        @keyframes backgroundPan {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 10px #facc15, 0 0 25px #facc15, 0 0 5px #fff;
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 20px #fde047, 0 0 45px #fde047, 0 0 10px #fff;
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes textGlow {
+             0%, 100% {
+                text-shadow: 3px 3px 0px rgba(0,0,0,0.6), 0 0 10px #fde047;
+            }
+            50% {
+                 text-shadow: 3px 3px 0px rgba(0,0,0,0.6), 0 0 20px #facc15;
+            }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #f0f0f0;
+            background: linear-gradient(225deg, #0c1a0f, #1a3a1f, #0a2d14, #27522d);
+            background-size: 300% 300%;
+            animation: backgroundPan 25s ease infinite;
+            overflow-x: hidden;
+        }
+        .font-bangers {
+            font-family: 'Bangers', cursive;
+        }
+        .text-shadow-custom {
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.6);
+            animation: textGlow 4s infinite ease-in-out;
+        }
+        .card-bg {
+            background-color: rgba(16, 46, 23, 0.75);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .btn-glow {
+            box-shadow: 0 0 8px #fbbf24, 0 0 20px #fbbf24;
+            transition: all 0.3s ease-in-out;
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 14px #fde047, 0 0 35px #fde047;
+        }
+        .character-card {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border-radius: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .character-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.3);
+        }
+        .character-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 1.5rem;
+            border: 2px solid transparent;
+            background: linear-gradient(45deg, #fde047, #fbbf24) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+        .character-card:hover::before {
+            opacity: 1;
+        }
+        .contract-box {
+            background-color: rgba(0,0,0,0.4);
+            border: 1px solid rgba(251, 191, 36, 0.5);
+            transition: all 0.3s ease;
+        }
+        .contract-box:hover {
+            border-color: rgba(251, 191, 36, 0.8);
+        }
+        .copy-btn {
+             background-color: #fbbf24;
+             color: #1a3a1f;
+             transition: all 0.2s ease;
+        }
+        .copy-btn:hover {
+            background-color: #fde047;
+            transform: scale(1.1);
+        }
+        .animated-section {
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header Section -->
+    <header class="py-6 px-4 text-center">
+        <div class="container mx-auto animated-section">
+            <h1 class="font-bangers text-7xl md:text-9xl text-amber-300 text-shadow-custom tracking-wider">BNBRUN</h1>
+            <p class="mt-2 text-xl md:text-2xl text-gray-200 animate-pulse">The race for BNB has begun!</p>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="container mx-auto px-4 py-8">
+        <section class="text-center animated-section delay-1">
+            <div class="max-w-4xl mx-auto card-bg p-8 shadow-2xl">
+                <img src="https://i.postimg.cc/4Ndb7XQb/photo-2025-09-21-14-43-10.jpg" alt="BNBRUN Team" class="rounded-xl mx-auto mb-8 border-2 border-amber-400 shadow-lg">
+                <h2 class="font-bangers text-4xl text-amber-300 mb-4">Join the Stampede</h2>
+                <p class="text-lg text-gray-300 mb-8">
+                    In the wild world of memecoins, only the fastest and boldest survive. BNBRUN isn't just a token; it's a movement. A frantic race led by a team of unlikely legends with one goal: to reach the top with their bags full of BNB!
+                </p>
+
+                <!-- Contract Address Section -->
+                <div class="mt-10">
+                     <h3 class="font-bangers text-3xl text-amber-300 mb-4">Official Contract</h3>
+                     <div class="contract-box max-w-lg mx-auto p-3 rounded-full flex items-center justify-between">
+                         <input id="contractAddress" type="text" readonly value="CA: BnbRuN123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ" class="bg-transparent text-gray-300 text-sm md:text-base flex-grow outline-none px-4 truncate">
+                         <button id="copyButton" class="copy-btn font-bold py-2 px-5 rounded-full text-lg">
+                             Copy
+                         </button>
+                     </div>
+                     <p id="copy-success" class="text-green-400 mt-2 h-4 transition-opacity duration-300"></p>
+                </div>
+
+                <a href="https://pump.fun/" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-400 text-gray-900 font-bold py-4 px-10 rounded-full text-xl font-bangers tracking-wider btn-glow mt-6">
+                    Buy on Pump.fun
+                </a>
+            </div>
+        </section>
+
+        <!-- Characters Section -->
+        <section class="py-16 md:py-24 animated-section delay-2">
+            <h2 class="font-bangers text-5xl md:text-6xl text-center mb-12 text-amber-300 text-shadow-custom">Meet the Runners</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
+
+                <!-- Character Card 1: Sergeant Bob -->
+                <div class="character-card card-bg p-6 text-center shadow-lg flex flex-col items-center animated-section delay-2">
+                    <img src="https://i.pinimg.com/originals/df/d8/45/dfd8455ba61df0d68c662074ffc81ff9.jpg" alt="Sergeant Bob" class="w-48 h-48 rounded-full mx-auto mb-4 border-4 border-amber-400 object-cover">
+                    <h3 class="font-bangers text-3xl text-amber-300">Sergeant Bob</h3>
+                    <p class="text-gray-300 mt-2">A veteran of a thousand crypto battles. With his steel helmet and diamond hands, he has survived every nuclear winter. He leads the charge against the market bears, defending the BNBRUN community with courage and memes.</p>
+                </div>
+
+                <!-- Character Card 2: Patrick, the Titan -->
+                <div class="character-card card-bg p-6 text-center shadow-lg flex flex-col items-center animated-section delay-3">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjHQbVU-aUKCx-HJss9UhhjkRARVDSM3Br2A&s" alt="Patrick, the Titan" class="w-48 h-48 rounded-full mx-auto mb-4 border-4 border-amber-400 object-cover">
+                    <h3 class="font-bangers text-3xl text-amber-300">Patrick, the Titan</h3>
+                    <p class="text-gray-300 mt-2">A pink giant with a simple strategy: buy everything. He believes BNBs are candy and is building a mountain for an eternal party. His motto is "HODL," even if he doesn't quite know what it means.</p>
+                </div>
+
+                <!-- Character Card 3: Armstrong Muscles -->
+                <div class="character-card card-bg p-6 text-center shadow-lg flex flex-col items-center animated-section delay-4">
+                    <img src="https://s3.coinmarketcap.com/static-gravity/image/343d5d7793e54529a0c3a346241b5766.jpeg" alt="Armstrong Muscles" class="w-48 h-48 rounded-full mx-auto mb-4 border-4 border-amber-400 object-cover">
+                    <h3 class="font-bangers text-3xl text-amber-300">Armstrong Muscles</h3>
+                    <p class="text-gray-300 mt-2">The protector of the portfolio. Each of his muscles is a fortress against FUD and volatility. His strength is legendary, and his portfolio has been passed down through generations of Armstrong investors!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black bg-opacity-40 py-8 text-center border-t border-amber-400 border-opacity-20">
+        <div class="container mx-auto">
+            <h3 class="font-bangers text-3xl text-amber-300 mb-4">Join our community</h3>
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="#" target="_blank" class="text-gray-300 hover:text-amber-300 transition-all duration-300 hover:scale-110">
+                    <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+                </a>
+            </div>
+            <p class="text-gray-400">&copy; 2024 BNBRUN. All rights reserved. Run, or get left behind.</p>
+        </div>
+    </footer>
+
+    <script>
+        const copyButton = document.getElementById('copyButton');
+        const contractAddressInput = document.getElementById('contractAddress');
+        const copySuccessMessage = document.getElementById('copy-success');
+
+        copyButton.addEventListener('click', () => {
+            const textArea = document.createElement('textarea');
+            textArea.value = contractAddressInput.value.replace('CA: ', ''); // Copy only the address
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                copySuccessMessage.textContent = 'Copied!';
+                copySuccessMessage.style.opacity = '1';
+                setTimeout(() => {
+                    copySuccessMessage.style.opacity = '0';
+                }, 2000);
+            } catch (err) {
+                copySuccessMessage.textContent = 'Failed to copy!';
+                copySuccessMessage.style.opacity = '1';
+                 setTimeout(() => {
+                    copySuccessMessage.style.opacity = '0';
+                }, 2000);
+            }
+            document.body.removeChild(textArea);
+        });
+    </script>
+</body>
+</html>
+
